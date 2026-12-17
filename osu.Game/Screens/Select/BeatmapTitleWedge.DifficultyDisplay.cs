@@ -105,6 +105,7 @@ namespace osu.Game.Screens.Select
                                     {
                                         starRatingDisplay = new StarRatingDisplay(default, animated: true)
                                         {
+                                            ShowSkillBreakdown = true,
                                             Anchor = Anchor.CentreLeft,
                                             Origin = Anchor.CentreLeft,
                                         },

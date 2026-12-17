@@ -159,5 +159,16 @@ namespace osu.Game.Rulesets.Osu.Difficulty
             SliderCount = onlineInfo.SliderCount;
             SpinnerCount = onlineInfo.SpinnerCount;
         }
+
+        public override IEnumerable<(string Name, double Rating)> GetSkillRatings()
+        {
+            yield return ("Aim", AimDifficulty);
+            yield return ("Speed", SpeedDifficulty);
+            yield return ("Reading", ReadingDifficulty);
+
+            // flashlight is only calculated when the FL mod is active
+            if (FlashlightDifficulty > 0)
+                yield return ("Flashlight", FlashlightDifficulty.Value);
+        }
     }
 }

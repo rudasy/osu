@@ -2,13 +2,16 @@
 // See the LICENCE file in the repository root for full licence text.
 
 using System;
+using System.Linq;
 using osu.Framework.Allocation;
 using osu.Framework.Bindables;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
+using osu.Framework.Graphics.Cursor;
 using osu.Framework.Graphics.Shapes;
 using osu.Framework.Graphics.Sprites;
 using osu.Framework.Graphics.UserInterface;
+using osu.Framework.Localisation;
 using osu.Game.Graphics;
 using osu.Game.Graphics.Sprites;
 using osu.Game.Utils;
@@ -20,7 +23,7 @@ namespace osu.Game.Beatmaps.Drawables
     /// <summary>
     /// A pill that displays the star rating of a beatmap.
     /// </summary>
-    public partial class StarRatingDisplay : CompositeDrawable, IHasCurrentValue<StarDifficulty>
+    public partial class StarRatingDisplay : CompositeDrawable, IHasCurrentValue<StarDifficulty>, IHasTooltip
     {
         private readonly bool animated;
         private readonly Box background;
@@ -171,6 +174,27 @@ namespace osu.Game.Beatmaps.Drawables
                 starIcon.Colour = colours.ForStarDifficultyText(s.NewValue);
                 starsText.Colour = colours.ForStarDifficultyText(s.NewValue);
             }, true);
+        }
+
+        public bool ShowSkillBreakdown { get; init; }
+
+        public override bool HandlePositionalInput => ShowSkillBreakdown;
+
+        public LocalisableString TooltipText
+        {
+            get
+            {
+                var attributes = Current.Value.DifficultyAttributes;
+
+                if (!ShowSkillBreakdown || attributes == null)
+                {
+                    return default;
+                }
+
+                var lines = attributes.GetSkillRatings().Select(s => $"{s.Name}: {s.Rating: 0.00}");
+
+                return lines.Any() ? string.Join(Environment.NewLine, lines) : default;
+            }
         }
     }
 
