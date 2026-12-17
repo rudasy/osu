@@ -37,16 +37,18 @@ namespace osu.Game.Tests.Visual
         [Cached]
         protected ScreenFooter ScreenFooter { get; private set; }
 
+        protected ScalingContainer ScalingContainer { get; private set; }
+
         protected ScreenTestScene()
         {
             ScreenStackFooter screenStackFooter;
-            ScreenFooter.BackReceptor backReceptor;
+            ScreenFooter.InputReceptor inputReceptor;
 
-            base.Content.Add(new ScalingContainer(ScalingMode.Everything)
+            base.Content.Add(ScalingContainer = new ScalingContainer(ScalingMode.Everything)
             {
                 Children = new Drawable[]
                 {
-                    backReceptor = new ScreenFooter.BackReceptor(),
+                    inputReceptor = new ScreenFooter.InputReceptor(),
                     new PopoverContainer
                     {
                         RelativeSizeAxes = Axes.Both,
@@ -64,7 +66,7 @@ namespace osu.Game.Tests.Visual
                                 RelativeSizeAxes = Axes.Both,
                                 Child = DialogOverlay = new DialogOverlay()
                             },
-                            screenStackFooter = new ScreenStackFooter(Stack, backReceptor)
+                            screenStackFooter = new ScreenStackFooter(Stack, inputReceptor)
                             {
                                 BackButtonPressed = BackButtonPressed,
                             }
